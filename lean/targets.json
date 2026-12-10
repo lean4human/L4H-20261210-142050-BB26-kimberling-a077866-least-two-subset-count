@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-142050-BB26-kimberling-a077866-least-two-subset-count",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ denote OEIS A077866, indexed by $n\\ge 0$. For each nonnegative integer $N$, let $b(N)$ count the subsets $S\\subseteq\\{1,2,\\ldots,N\\}$ having more than one element for which the sum of the two least elements equals $\\max S$.\n\nProve Kimberling's conjecture\n$$\nb(0)=b(1)=b(2)=0,\\qquad b(n+3)=a(n)\\quad\\text{for every }n\\ge 0.\n$$",
+          "title": "Kimberling’s least-two-element subset count conjecture for OEIS A077866",
+          "value": "The conjecture gives a combinatorial interpretation of the coefficients of a rational generating function, identifying them with counts of finite subsets under an order and sum constraint."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 为 OEIS A077866 数列，下标从 $n=0$ 开始。对每个非负整数 $N$，令 $b(N)$ 为满足下列条件的子集 $S\\subseteq\\{1,2,\\ldots,N\\}$ 的个数：$S$ 含有不止一个元素，且其中最小的两个元素之和等于 $\\max S$。\n\n证明 Kimberling 的猜想\n$$\nb(0)=b(1)=b(2)=0,\\qquad b(n+3)=a(n)\\quad\\text{对所有 }n\\ge 0.\n$$",
+          "title": "Kimberling 关于 OEIS A077866 最小两元素之和等于最大元素的子集计数猜想",
+          "value": "该猜想赋予有理生成函数的系数组合意义，将其刻画为满足次序和求和约束的有限子集计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Clark Kimberling"
+        ],
+        "locator": "OEIS A077866, COMMENTS, Clark Kimberling’s conjecture dated 27 September 2022, beginning “Conjecture: let b(n) be the number of subsets S of {1,2,...,n}”. The sequence has offset 0 and its recurrence and initial terms appear in FORMULA.",
+        "path": "README.md",
+        "prior_credit": "Clark Kimberling proposed this conjecture on 27 September 2022. The sequence entry was contributed by N. J. A. Sloane on 17 November 2002, and Harvey P. Dale gave the recurrence and initial terms on 16 February 2013. Yufeng Wu’s dated 27 November 2026 comment supplies a complete written proof by counting subsets according to their maximum and deriving the generating function. TrureTuring supplies a complete Lean result at the cited fixed revision.",
+        "revision": "246f743122625bad27b7344f4c744d9db006364f",
+        "sha256": "a0e9aa99ba5d3efde5076102609728253b422241eec474d23e93a2dedacee9bf"
+      },
+      "state": "preparing",
+      "target_digest": "02fd7f4a2fa1fc139c4b92f55c113e0827f1dc3eb3982f220891165bbfccc99c"
+    }
+  }
 }
