@@ -24,6 +24,30 @@
           "value": "该猜想赋予有理生成函数的系数组合意义，将其刻画为满足次序和求和约束的有限子集计数。"
         }
       },
+      "review": {
+        "boundary_cases": "The interval at N=0 is empty. At N=1 or N=2 there is no room for three distinct positive members x<y<x+y. The quantified equality starts at n=0 and hence compares b(3) with a(0).",
+        "correspondence": {
+          "conclusion": "The target is the conjunction of b(0)=0, b(1)=0, b(2)=0, and b(n+3)=a(n) for all natural n, in the affirmative direction posed by the original conjecture.",
+          "correspondence": "The four clause mappings anchor the subset definition and count, the independent sequence, the boundary conjunction, and the all-index equality to exact substrings of the frozen README and Target.",
+          "definitions": "The filter requires membership in the positive initial interval and identifies the first and second least members by order. The sum must belong to the set and bound every member from above. The separate sequence uses the OEIS initial values and shifted recurrence.",
+          "hypotheses": "The interval bound and indices are nonnegative integers. Only the members of each counted subset satisfy the distinctness and maximum conditions. The final proposition has no extra antecedent.",
+          "reviewer": "site-review-Ur9ffyeRBgYvx7Khz_FzUCqsTPQvIeI_GE0OQ5uMkKQ",
+          "scope": "The two asserted parts occur in one dated conjecture. The sequence formulas define the comparison sequence. The later OEIS proof and fixed Lean declaration address the full original claim.",
+          "source_statement": "The signed 27 September 2022 COMMENTS entry asks for a subset count with three zero values and the equality b(n+3)=a(n) at every index n from zero onward."
+        },
+        "dependencies": "The target imports Mathlib and uses finite intervals, powersets, filtering, cardinality and natural arithmetic. The submitted solution can separately import the existing fixed TrureTuring declaration.",
+        "domains": "The ambient bound and sequence index have type ℕ. Finset ℕ represents a finite set of distinct natural numbers and Icc 1 N restricts each member to the positive interval ending at N.",
+        "evidence": {
+          "audit_sha256": "09b749c5d16ef130bae1bf73c7246869bc2ace189a1c60d44ea98425fd914d3f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cdc23a4f41b8dfa5fbe1f1051139d9877fcd05d7374944883167f55fdf268b97"
+        },
+        "nonvacuity": "The definition accepts the subset {1,2,3} at bound 3, and the first case of the universal equality compares the count at bound 3 with the independently defined value a(0)=1.",
+        "preparer": "site-publication-246f743122625bad27b7344f4c744d9db006364f",
+        "reviewer": "site-review-Ur9ffyeRBgYvx7Khz_FzUCqsTPQvIeI_GE0OQ5uMkKQ",
+        "source_sha256": "a0e9aa99ba5d3efde5076102609728253b422241eec474d23e93a2dedacee9bf",
+        "target_digest": "02fd7f4a2fa1fc139c4b92f55c113e0827f1dc3eb3982f220891165bbfccc99c"
+      },
       "source": {
         "authors": [
           "Clark Kimberling"
@@ -34,7 +58,7 @@
         "revision": "246f743122625bad27b7344f4c744d9db006364f",
         "sha256": "a0e9aa99ba5d3efde5076102609728253b422241eec474d23e93a2dedacee9bf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "02fd7f4a2fa1fc139c4b92f55c113e0827f1dc3eb3982f220891165bbfccc99c"
     }
   }
