@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "There are no candidates with distinct witnesses at N=0 or N=1, and positivity forces the sum above the second member, which also excludes N=2.",
+      "clause": "counted-subsets",
+      "conclusion": "The sum of the first two members is itself a member and is an upper bound for every member. The filter therefore counts exactly the sets whose maximum equals that sum.",
+      "definitions": "Finset makes elements distinct. Membership and x<y identify two members. The lower bounds identify x as the least and y as the least after excluding x.",
+      "dependencies": "The predicate, finite closed interval, powerset, filter and cardinality use Mathlib and elementary natural arithmetic. The count is defined independently of the sequence.",
+      "hypotheses": "Icc 1 N requires positive members at most N. The ordered membership witnesses enforce the source condition that the counted set contains more than one element.",
+      "nonvacuity": "At bound 3 the set {1,2,3} satisfies the predicate with witnesses 1 and 2 and maximum 3, so the defining filter can admit a set.",
+      "quantifiers": "For each natural bound N the count ranges over the full finite powerset. Least-member witnesses are existential, and the order bounds hold for every member of the chosen set.",
+      "scope_and_credit": "The condition comes from Clark Kimberling’s 27 September 2022 comment. The target uses its literal finite-subset condition, including the maximum equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first recurrence case is n=0 and yields a(4)=2·8+5+2·1−4·2=15 after all four initial values have been used.",
+      "clause": "oeis-sequence",
+      "conclusion": "The denominator expands to 1-2x-x^2+4x^3-2x^4. Comparing coefficients gives the displayed recurrence and initial values 1, 2, 5 and 8.",
+      "definitions": "OEIS supplies the coefficient sequence of the stated ordinary generating function. The frozen Lean definition fixes the same sequence through four initial values and a recurrence.",
+      "dependencies": "The generating function identifies the OEIS sequence mathematically. Lean uses natural recursion and subtraction, with no imported analytic definition of the sequence.",
+      "hypotheses": "The denominator has constant term one and factors as (1-x)^2(1-2x^2). Its inverse has nonnegative integer coefficients, so the transported recurrence has a nonnegative difference before Lean natural subtraction.",
+      "nonvacuity": "The four initial values determine every later term, and the nonnegative coefficient sequence supplies an instance matching the natural-number recursion at every step.",
+      "quantifiers": "The recurrence is applied for every natural n at index n+4, after values have been specified for indices 0 through 3.",
+      "scope_and_credit": "The sequence entry credits N. J. A. Sloane, and the recurrence and initial values are credited to Harvey P. Dale in the 16 February 2013 FORMULA row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At bound zero the interval is empty, and bounds one and two cannot contain three ordered distinct members.",
+      "clause": "three-zero-counts",
+      "conclusion": "It follows that no set is counted at those three bounds. The target states each of the three zero equalities explicitly.",
+      "definitions": "Each left side is the cardinality of the filtered finite powerset of the positive interval at its own bound.",
+      "dependencies": "The zero cases depend on the subset definition and the positive interval. They do not use the recurrence for the comparison sequence.",
+      "hypotheses": "Any counted set would contain positive x<y and the member x+y, and positivity gives the strict inequality y<x+y.",
+      "nonvacuity": "Each count has a defined finite input. The empty outcome is substantive, and the example {1,2,3} at bound 3 gives the next boundary.",
+      "quantifiers": "The first three conjuncts assert unconditional equalities at the individual natural bounds 0, 1 and 2.",
+      "scope_and_credit": "Kimberling explicitly included the three zero counts in the original comment. Wu’s dated proof comment addresses all three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first universal case is b(3)=a(0), and the three smaller count bounds are covered by the separate initial conjuncts.",
+      "clause": "all-index-shift",
+      "conclusion": "The asserted equality has the same shift and affirmative direction as the source formula b(n+3)=a(n) for n >= 0.",
+      "definitions": "The left side is the independently defined count evaluated at n+3. The right side is the recurrence-defined OEIS value at n.",
+      "dependencies": "The claim uses the count and sequence definitions in Target. The fixed upstream claim has the same bodies after renaming and proves the whole conjunction.",
+      "hypotheses": "The shift puts the compared count at bound at least three by construction. There is no additional numerical hypothesis on n.",
+      "nonvacuity": "At n=0 the equality compares independently defined quantities, while the arbitrary natural index keeps every later case in scope.",
+      "quantifiers": "The final conjunct ranges over every n of type ℕ, including zero, with no upper bound and no existential weakening.",
+      "scope_and_credit": "Clark Kimberling posed the all-index assertion with the boundary cases. Yufeng Wu’s later written proof and TrureTuring’s Lean result both address the full statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cdc23a4f41b8dfa5fbe1f1051139d9877fcd05d7374944883167f55fdf268b97",
+  "repository": "lean4human/L4H-20261210-142050-BB26-kimberling-a077866-least-two-subset-count",
+  "reviewer_operation": "site-review-Ur9ffyeRBgYvx7Khz_FzUCqsTPQvIeI_GE0OQ5uMkKQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The signed Kimberling comment in OEIS A077866 COMMENTS defines the counted subsets, then gives all three zero counts and the universal shift in its concluding sentence. The heading, OFFSET and Dale’s FORMULA row identify the independent sequence used by the target. The frozen manuscript and target give every part of the original assertion. Wu’s later COMMENTS entry and the TrureTuring archive address the same complete question. The entry’s other formulas, examples and cross-references describe sequences and contain no independently posed subquestion.",
+  "source_digest": "a0e9aa99ba5d3efde5076102609728253b422241eec474d23e93a2dedacee9bf",
+  "target_id": "proposition"
+}
